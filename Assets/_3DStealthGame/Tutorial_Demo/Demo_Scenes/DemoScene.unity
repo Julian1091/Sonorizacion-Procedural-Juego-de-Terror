@@ -1362,13 +1362,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HauntedAudioDirector
   player: {fileID: 2008973354732098957}
-  musicVolume: 0.48
-  organVolume: 0.9
-  ambienceVolume: 0.12
-  roomVolume: 0.32
-  eventsVolume: 0.35
-  dangerVolume: 0.27
-  windVolume: 0.028
+  musicVolume: 0.38
+  organVolume: 0.6
+  ambienceVolume: 0.1
+  roomVolume: 0.22
+  eventsVolume: 0.3
+  dangerVolume: 0.32
+  windVolume: 0.025
+  enableEnemyDucking: 1
+  duckMusicDepth: 0.58
+  duckRoomDepth: 0.55
+  duckAmbienceDepth: 0.35
+  duckStartThreat: 0.22
+  duckAttackSpeed: 1.25
+  duckReleaseSpeed: 0.42
   minRandomDelay: 15
   maxRandomDelay: 30
   scareCooldown: 14
@@ -2072,6 +2079,12 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 722862195}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &737943241 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1382306290451288063, guid: 3d8158841df6b824eb4a665f82a99938,
+    type: 3}
+  m_PrefabInstance: {fileID: 7048266704142702877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &749789496
 GameObject:
   m_ObjectHideFlags: 0
@@ -4995,6 +5008,31 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8085081918580530403, guid: 39d0626ce76d1884da050e0e509a5540,
+        type: 3}
+      propertyPath: volume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8085081918580530403, guid: 39d0626ce76d1884da050e0e509a5540,
+        type: 3}
+      propertyPath: alertRadius
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8085081918580530403, guid: 39d0626ce76d1884da050e0e509a5540,
+        type: 3}
+      propertyPath: maxInterval
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8085081918580530403, guid: 39d0626ce76d1884da050e0e509a5540,
+        type: 3}
+      propertyPath: minInterval
+      value: 2.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8085081918580530403, guid: 39d0626ce76d1884da050e0e509a5540,
+        type: 3}
+      propertyPath: hearingRadius
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5223,12 +5261,33 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 7048266704142702877}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 737943241}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c2912133fd6d574f81dc713829954dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5642716984738007029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737943241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 013b356e6b2a970449322f94d3e0c5fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedEndingAudioV035
+  winClip: {fileID: 8300000, guid: d7e1b2b66d28bc143814a7ad1c2da1cf, type: 3}
+  gameOverClip: {fileID: 8300000, guid: dabc1f9e3d50c734782c23b4be582989, type: 3}
+  winVolume: 0.82
+  gameOverVolume: 0.88
+  reduceHouseAudioDuringEnding: 1
+  houseFadeSeconds: 0.8
+  houseEndLevel: 0.04
+  letFinalAudioFinish: 1
+  endingTailSeconds: 0.35
 --- !u!1001 &5773890361524558094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5719,7 +5778,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1382306290451288063, guid: 3d8158841df6b824eb4a665f82a99938,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5642716984738007029}
   m_SourcePrefab: {fileID: 100100000, guid: 3d8158841df6b824eb4a665f82a99938, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -21,6 +21,17 @@ public class HauntedAudioDirector : MonoBehaviour
     [Range(0f,1f)] public float dangerVolume = .27f;
     [Range(0f,1f)] public float windVolume = .028f;
 
+    [Header("Ducking automatico - destacar fantasmas y gargolas")]
+    [Tooltip("Reduce musica y capas ambientales cuando HauntedMonsterAudio reporta proximidad. No cambia clips ni sonidos de enemigos.")]
+    public bool enableEnemyDucking = true;
+    [Range(0f, .90f)] public float duckMusicDepth = .58f;
+    [Range(0f, .90f)] public float duckRoomDepth = .55f;
+    [Range(0f, .90f)] public float duckAmbienceDepth = .35f;
+    [Tooltip("Ignora amenazas muy lejanas para que la musica no baje todo el tiempo.")]
+    [Range(0f, .95f)] public float duckStartThreat = .22f;
+    [Min(.05f)] public float duckAttackSpeed = 1.25f;
+    [Min(.05f)] public float duckReleaseSpeed = .42f;
+
     [Header("Sorpresas y silencio (segundos)")]
     [Min(5f)] public float minRandomDelay = 13f;
     [Min(6f)] public float maxRandomDelay = 26f;
@@ -35,12 +46,14 @@ public class HauntedAudioDirector : MonoBehaviour
     AudioSource drone, organ, wind, danger, roomA, roomB;
     AudioSource activeRoom;
     float nextEvent, threatFromEnemies, smoothedThreat, lastScareTime=-999f;
+    float duckAmount;
     readonly List<HauntedRoomZone> zones = new List<HauntedRoomZone>();
     HauntedRoomType currentRoom = HauntedRoomType.Corridor;
     bool ready;
 
     public HauntedRoomType CurrentRoom { get { return currentRoom; } }
     public float Threat { get { return smoothedThreat; } }
+    public float DuckAmount { get { return duckAmount; } }
 
     void Start()
     {
@@ -99,15 +112,32 @@ public class HauntedAudioDirector : MonoBehaviour
     {
         if (!ready) return;
         float dt=Time.deltaTime;
-        // Music must be heard: it is the focus; ambience is almost silent.
-        float musicTarget=musicVolume*organVolume * (currentRoom==HauntedRoomType.DiningRoom ? 1.12f:1f);
-        organ.volume=Mathf.MoveTowards(organ.volume, musicTarget,dt*.24f);
-        drone.volume=Mathf.MoveTowards(drone.volume,ambienceVolume,dt*.15f);
-        wind.volume=Mathf.MoveTowards(wind.volume,
-            currentRoom==HauntedRoomType.Corridor?windVolume:windVolume*.20f,dt*.11f);
-        danger.volume=Mathf.MoveTowards(danger.volume, dangerVolume*smoothedThreat,dt*.42f);
-        roomA.volume=Mathf.MoveTowards(roomA.volume,activeRoom==roomA?roomVolume:0f,dt*.26f);
-        roomB.volume=Mathf.MoveTowards(roomB.volume,activeRoom==roomB?roomVolume:0f,dt*.26f);
+        // El script de cada monstruo ya informa la amenaza con ReportThreat.
+        // Ducking: bajar SOLO las capas continuas, nunca las voces ni los eventos.
+        // Los valores del Inspector siguen siendo los volumenes base; no se modifican.
+        float normalizedThreat = Mathf.InverseLerp(duckStartThreat, 1f, smoothedThreat);
+        float targetDuck = enableEnemyDucking ? Mathf.SmoothStep(0f, 1f, normalizedThreat) : 0f;
+        float duckSpeed = targetDuck > duckAmount ? duckAttackSpeed : duckReleaseSpeed;
+        duckAmount = Mathf.MoveTowards(duckAmount, targetDuck, dt * duckSpeed);
+
+        float musicGain = 1f - duckMusicDepth * duckAmount;
+        float roomGain = 1f - duckRoomDepth * duckAmount;
+        float ambienceGain = 1f - duckAmbienceDepth * duckAmount;
+
+        // Se conserva la misma musica de organo y la misma mezcla base.
+        float musicTarget = musicVolume * organVolume *
+            (currentRoom == HauntedRoomType.DiningRoom ? 1.12f : 1f) * musicGain;
+        organ.volume = Mathf.MoveTowards(organ.volume, musicTarget, dt * .55f);
+        drone.volume = Mathf.MoveTowards(drone.volume, ambienceVolume * ambienceGain, dt * .35f);
+        wind.volume = Mathf.MoveTowards(wind.volume,
+            (currentRoom == HauntedRoomType.Corridor ? windVolume : windVolume * .20f) * ambienceGain,
+            dt * .25f);
+        // El pulso de peligro sigue exactamente igual; no tapamos sus alertas.
+        danger.volume = Mathf.MoveTowards(danger.volume, dangerVolume * smoothedThreat, dt * .42f);
+        roomA.volume = Mathf.MoveTowards(roomA.volume,
+            activeRoom == roomA ? roomVolume * roomGain : 0f, dt * .55f);
+        roomB.volume = Mathf.MoveTowards(roomB.volume,
+            activeRoom == roomB ? roomVolume * roomGain : 0f, dt * .55f);
         if(Time.time>nextEvent)
         {
             RandomEvent();
@@ -293,8 +323,9 @@ public class HauntedAudioDirector : MonoBehaviour
     void OnGUI()
     {
         if (!Application.isPlaying || !showDebugOverlay) return;
-        GUI.Box(new Rect(14,14,370,72),"HAUNTED AUDIO v0.3 | MUSICA: "+(organ!=null&&organ.isPlaying?"ON":"OFF")+
+        GUI.Box(new Rect(14,14,400,92),"HAUNTED AUDIO | MUSICA: "+(organ!=null&&organ.isPlaying?"ON":"OFF")+
                 "\nHabitacion: "+currentRoom+" | Amenaza: "+smoothedThreat.ToString("0.00")+
+                "\nDucking: "+duckAmount.ToString("0.00")+" | Musica restante: "+((1f - duckMusicDepth*duckAmount)*100f).ToString("0")+"%"+
                 "\nRuido blanco continuo: NO | Sustos: proximidad + aleatorios raros");
     }
 }

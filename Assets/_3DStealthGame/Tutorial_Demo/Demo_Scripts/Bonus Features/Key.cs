@@ -16,6 +16,7 @@ namespace StealthGame
                 return;
         
             player.AddKey(KeyName);
+            global::HauntedKeyPickupAudio.PlayAt(transform.position);
             Destroy(gameObject);
         }
     }

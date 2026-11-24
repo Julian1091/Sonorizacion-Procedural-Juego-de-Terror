@@ -1,0 +1,53 @@
+HAUNTED HOUSE - PARCHE SOLO FINALES v0.3.5
+=========================================
+BASE: tu proyecto actual con Audio Ducking v0.3.4 funcionando.
+
+QUE AGREGA
+- Audio de victoria: llave/puerta liberada, organo y campanas inquietantes.
+- Audio de derrota: impacto, caida disonante y organo oscuro.
+- Un componente nuevo que conecta los finales al GameEnding original de Unity.
+- Silencia progresivamente solo las fuentes hijas de HauntedAudioDirector durante el final.
+- Mantiene la pantalla de Win o Game Over el tiempo suficiente para que termine el audio.
+
+QUE NO TOCA
+- NO reemplaza HauntedAudioDirector.cs (conserva tu ducking y volumenes).
+- NO reemplaza HauntedMonsterAudio.cs, HauntedRoomZone.cs, HauntedFootsteps.cs ni Key.cs.
+- NO modifica GameEnding.cs, ni los prefab originales ni la mecanica para ganar/perder.
+- NO activa el objeto "Audio" original de la escena, que podia estar desactivado.
+
+INSTALACION
+1. Haz copia de seguridad del proyecto y detén Play Mode.
+2. Extrae el ZIP en la RAIZ del proyecto (la carpeta que contiene Assets).
+   Solo son archivos NUEVOS: no aceptes reemplazar ningun script existente.
+3. Abre DemoScene en Unity y espera a que importe los WAV.
+4. Menu Tools > Haunted House > SOLO: instalar Win y Game Over v0.3.5
+5. Guarda Ctrl+S y ejecuta.
+
+PRUEBA
+- En Play Mode, selecciona en Hierarchy el GameObject con GameEnding.
+- En Inspector > Haunted Ending Audio V035 > menu de 3 puntos:
+  "PROBAR: Victoria (solo sonido, en Play Mode)" o
+  "PROBAR: Descubierto (solo sonido, en Play Mode)".
+- Para probar la integracion REAL, completa la salida o deja que te descubran.
+- La pantalla final no se reiniciara hasta que terminen las notas.
+
+AJUSTES EN INSPECTOR
+- Win Volume: 0.82
+- Game Over Volume: 0.88
+- Reduce House Audio During Ending: marcado
+- House Fade Seconds: 0.8
+- House End Level: 0.04 (casi silencio)
+- Let Final Audio Finish: marcado
+- Ending Tail Seconds: 0.35
+
+NOTA: Las dos pistas WAV se sintetizaron matematicamente (sin samples externos)
+y se guardaron como clips para evitar cargas grandes en tiempo real.
+Si deseas re-generarlas, ejecuta Fuentes/generar_finales.py con Python, NumPy y SciPy.
+
+RECUPERAR
+- Quita solamente HauntedEndingAudioV035 del GameObject GameEnding.
+- Si deseas, borra los DOS archivos WAV del directorio Assets/Resources/HauntedFinales.
+- El GameEnding original y tus ajustes anteriores permanecen intactos.
+
+ADVERTENCIA: Esta version se ha revisado mediante inspeccion de codigo y archivos,
+pero no se ha ejecutado ni compilado dentro de tu Unity. Haz la prueba en Play Mode.

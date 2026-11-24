@@ -215,9 +215,10 @@ MonoBehaviour:
   monsterType: 0
   hearingRadius: 9
   alertRadius: 4
-  volume: 0.32
-  minInterval: 5
-  maxInterval: 10
+  volume: 0.95
+  presenceVolume: 0.57
+  minInterval: 2.5
+  maxInterval: 5
 --- !u!1001 &1116575926551515559
 PrefabInstance:
   m_ObjectHideFlags: 0
