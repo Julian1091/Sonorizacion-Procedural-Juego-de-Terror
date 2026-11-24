@@ -1176,6 +1176,29 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &366831393 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 901282451267478998, guid: c126d90fa1fe4ac4abcc6e249c724bf0,
+    type: 3}
+  m_PrefabInstance: {fileID: 1013185727}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &366831399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366831393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f6fc92b975a84343a18487c0af53fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedClockRecordedV037
+  tickingClip: {fileID: 8300000, guid: 58cbbc54a639019408dea8fdf8b41ea6, type: 3}
+  player: {fileID: 0}
+  volume: 0.7
+  hearingRadius: 8
+  fadeSpeed: 1.5
 --- !u!1 &372131255
 GameObject:
   m_ObjectHideFlags: 0
@@ -2941,7 +2964,15 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 6180537921708682781, guid: c126d90fa1fe4ac4abcc6e249c724bf0, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 901282451267478998, guid: c126d90fa1fe4ac4abcc6e249c724bf0,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 366831399}
+    - targetCorrespondingSourceObject: {fileID: 6866194324920644410, guid: c126d90fa1fe4ac4abcc6e249c724bf0,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1339616161}
   m_SourcePrefab: {fileID: 100100000, guid: c126d90fa1fe4ac4abcc6e249c724bf0, type: 3}
 --- !u!1 &1021984876
 GameObject:
@@ -3181,6 +3212,29 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40ee6207ce14a2546ab057bd90962187, type: 3}
+--- !u!1 &1339616156 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6866194324920644410, guid: c126d90fa1fe4ac4abcc6e249c724bf0,
+    type: 3}
+  m_PrefabInstance: {fileID: 1013185727}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1339616161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339616156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f6fc92b975a84343a18487c0af53fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedClockRecordedV037
+  tickingClip: {fileID: 8300000, guid: 58cbbc54a639019408dea8fdf8b41ea6, type: 3}
+  player: {fileID: 0}
+  volume: 0.7
+  hearingRadius: 12
+  fadeSpeed: 1.5
 --- !u!1001 &1407275730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3719,6 +3773,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1895316514}
+    - targetCorrespondingSourceObject: {fileID: 1524064310572694625, guid: a4d59dc6cc1273e43b943863a799ef8f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1895316522}
   m_SourcePrefab: {fileID: 100100000, guid: a4d59dc6cc1273e43b943863a799ef8f, type: 3}
 --- !u!1 &1550809591
 GameObject:
@@ -4337,6 +4395,20 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1481485496}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1895316522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1895316513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd48381f445366f47ab270fa796ac9ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedDoorUnlockRecordedV037
+  openingDoorClip: {fileID: 8300000, guid: ae2d6d19377e06e4a8e30924cf0395a4, type: 3}
+  volume: 0.84
 --- !u!4 &1917130051 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400006, guid: 563ac48ff656d49478fd93213f4c0eb8,
@@ -4876,6 +4948,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1086300949838252620}
+    - targetCorrespondingSourceObject: {fileID: 1524064310572694625, guid: a4d59dc6cc1273e43b943863a799ef8f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1086300949838252628}
   m_SourcePrefab: {fileID: 100100000, guid: a4d59dc6cc1273e43b943863a799ef8f, type: 3}
 --- !u!1 &1086300949838252619 stripped
 GameObject:
@@ -4910,6 +4986,20 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1086300949838252618}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1086300949838252628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086300949838252619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd48381f445366f47ab270fa796ac9ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedDoorUnlockRecordedV037
+  openingDoorClip: {fileID: 8300000, guid: ae2d6d19377e06e4a8e30924cf0395a4, type: 3}
+  volume: 0.84
 --- !u!1001 &1513577154286143051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5135,7 +5225,15 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6077229646317852079, guid: e58a8494f35e17f45ba5bbffdfb92517,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6077229646317852086}
+    - targetCorrespondingSourceObject: {fileID: 6077229646317852079, guid: e58a8494f35e17f45ba5bbffdfb92517,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6077229646317852087}
   m_SourcePrefab: {fileID: 100100000, guid: e58a8494f35e17f45ba5bbffdfb92517, type: 3}
 --- !u!1001 &4057017453604878793
 PrefabInstance:
@@ -5475,6 +5573,63 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 4012380625681614536}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6077229646317852086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6077229646317852079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b0f66d97942bb341937f26217eadf0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedRecordedAmbienceV037
+  thunderClip: {fileID: 8300000, guid: 469e59bfab5cd6c4c9d85aae49d20bef, type: 3}
+  knockingClip: {fileID: 8300000, guid: ed95b445e51ba6942ae15187d8895d7e, type: 3}
+  enableThunder: 1
+  thunderVolume: 1
+  firstThunderMin: 18
+  firstThunderMax: 35
+  thunderIntervalMin: 35
+  thunderIntervalMax: 100
+  enableRandomKnocks: 1
+  knockVolume: 0.87
+  firstKnockMin: 22
+  firstKnockMax: 45
+  knockIntervalMin: 45
+  knockIntervalMax: 85
+  panAmount: 0.92
+--- !u!114 &6077229646317852087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6077229646317852079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 124e3318f463df5419bec944c2bec376, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HauntedRecordedFootstepsV039
+  steps:
+  - {fileID: 8300000, guid: 8a4996c532922b14ca6b818bfd60e593, type: 3}
+  - {fileID: 8300000, guid: d767d9bf7e718d3469910e5f2d751739, type: 3}
+  - {fileID: 8300000, guid: 4113acdb2ba449644950f45a592b08b7, type: 3}
+  - {fileID: 8300000, guid: 33726557fe86d5c4c833fe6f83a03e89, type: 3}
+  - {fileID: 8300000, guid: e1e6832758c37164f96dd951baea0452, type: 3}
+  - {fileID: 8300000, guid: 49c02041e6c5489478afc8fbf45f251a, type: 3}
+  - {fileID: 8300000, guid: f25234c36cf42a74da90ab13b5342541, type: 3}
+  - {fileID: 8300000, guid: 77ef2d2a2494a264ab645d69f74634ac, type: 3}
+  - {fileID: 8300000, guid: afaa2967392d22a40b07dedcd1c430d3, type: 3}
+  - {fileID: 8300000, guid: 2c183e9069bc676428ff3b0a0a34adbb, type: 3}
+  volume: 0.8
+  metersPerStep: 0.4
+  minimumMovementSpeed: 0.1
+  minimumStepInterval: 0.24
+  pitchVariation: 0.035
+  muteOriginalPlayerSteps: 1
+  suspendOldProceduralFootsteps: 1
 --- !u!1001 &6136966654407605910
 PrefabInstance:
   m_ObjectHideFlags: 0

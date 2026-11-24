@@ -1,0 +1,39 @@
+# Haunted House — Pasos grabados v0.3.9 (parche exclusivo)
+
+## Qué cambia
+Integra TU grabación `freesound_community-footsteps-stairs-fast-90220.mp3` en pisadas individuales reproducidas por distancia caminada. El audio NO se reproduce continuamente. Cada paso usa un fragmento diferente del archivo (10 variaciones); reproducción 2D para evitar que el volumen dependa de la cámara.
+
+## Qué NO toca
+HauntedAudioDirector, HauntedMonsterAudio, HauntedRoomZone, HauntedProceduralSynth, GameEnding, Win, Game Over, GhostlyTone/GhostlyWail, audio ducking, llaves, relojes, truenos, puertas y sus configuraciones. **No hay archivos que reemplacen código anterior.**
+
+## Instalar
+1. Haz una copia de seguridad y DETÉN Play Mode.
+2. Extrae todo este ZIP en la carpeta raíz del proyecto Unity, a la altura de `Assets`.
+3. Abre `DemoScene` en Unity. Espera a que termine la importación de WAV y scripts.
+4. Menú: `Tools > Haunted House > SOLO: instalar pasos grabados v0.3.9`.
+5. Guarda la escena con Ctrl+S.
+6. En Play Mode, selecciona `Player`: el nuevo componente `Haunted Recorded Footsteps V039` contiene los 10 clips. Camina y detente; no deben sonar pasos estando quieto.
+
+## Evitar duplicaciones
+El nuevo script, SOLO durante Play Mode:
+- Ajusta el volumen del AudioSource de pasos que utiliza `PlayerMovement` a 0; NO lo desactiva ni cambia PlayerMovement.
+- Suspende temporalmente el componente `HauntedFootsteps` anterior (si existe).
+- Al desactivar el nuevo componente devuelve el volumen y la activación anterior, sin cambios persistentes.
+
+## Ajustes iniciales
+- `Volume`: 0.80
+- `Meters Per Step`: 0.43 (más bajo = más pasos por metro)
+- `Minimum Movement Speed`: 0.10
+- `Minimum Step Interval`: 0.24
+- `Pitch Variation`: 0.035
+
+Si los pasos son demasiados, aumenta `Meters Per Step` a 0.50. Si se pierden entre la música, sube `Volume` a 0.90 antes de alterar otros sistemas. Los fragmentos conservan la textura de ESCALERAS de la grabación proporcionada, también al caminar en otras superficies. 
+
+## Prueba manual
+Durante Play Mode, selecciona Player, abre los tres puntos del componente y pulsa `PROBAR: una pisada grabada (Play Mode)`.
+
+## Revertir
+Elimina `HauntedRecordedFootstepsV039` del objeto Player y, si quieres, borra la carpeta `Assets/ProceduralHorrorAudio/RecordedFootstepsV039`. Los sonidos viejos vuelven sin necesidad de reemplazar scripts previos.
+
+## Nota
+El paquete no ha sido compilado directamente en tu editor Unity. Si aparecen errores, manda captura de la consola. La grabación es de Freesound; verifica sus condiciones de licencia y atribución antes de publicar el juego.

@@ -1,0 +1,81 @@
+HAUNTED HOUSE - PARCHE v0.3.7 - AUDIO REAL (SIN REEMPLAZAR LA MUSICA)
+======================================================================
+
+CONTENIDO
+- Cinco MP3 originales aportados por el usuario, copiados sin modificar:
+  Ghost_Nuevo.mp3, Reloj_TicTac.mp3, Trueno.mp3,
+  Puerta_Desbloquear.mp3 y Golpes_Puerta.mp3.
+- Reloj_TicTac_Nivelado.wav: copia del reloj con +13 dB de ganancia
+  (sin cambiar velocidad ni sonidos). El MP3 del reloj original era muy
+  silencioso y asi se distingue al acercarse. El original se conserva.
+- Cuatro scripts nuevos C# (no sustituyen los del proyecto).
+- Un instalador Editor nuevo.
+
+INSTALL
+1. HAZ UNA COPIA DE SEGURIDAD del proyecto Unity.
+2. Deten el modo Play y cierra Unity si vas a copiar archivos con el explorador.
+3. Extrae este ZIP en la raiz del proyecto (donde esta la carpeta Assets).
+4. NO borres tu musica ni copies otra version de HauntedAudioDirector.cs.
+5. Abre DemoScene.
+6. Espera la importacion de los MP3 en Unity.
+7. Menu: Tools > Haunted House > SOLO: instalar audios grabados v0.3.7
+8. Guarda escena con Ctrl+S y pulsa Play.
+
+¿QUE HACE?
+- Player: truenos espaciados de ~70-125 s (primera vez a los 18-35 s),
+  golpes fuertes ocasionales alternando aleatoriamente a la izquierda o derecha.
+  Estos golpes se panean en 2D para conservar la direccion aunque el jugador gire.
+- Clock: reloj 3D que se desvanece por distancia. Usa la grabacion entera en bucle.
+- Door con llave (clase StealthGame.Door): nuevo sonido al desbloquearse.
+  Es una reproduccion independiente que NO se corta al destruir el objeto puerta.
+- Ghost Shower + Ghost enemigos: nuevo archivo Ghost_Nuevo por proximidad.
+  En los fantasmas comunes se SILENCIA SOLO SU VOZ ANTIGUA mientras suena
+  la muestra nueva, para poder comparar; NO se desactiva HauntedMonsterAudio,
+  su presencia, IA, alertas ni el ducking.
+- Se desactiva HauntedClockTickV036 y HauntedDoorAudioV036 (si existen en
+  los objetos intervenidos) para evitar audios duplicados; se pueden reactivar.
+
+NO MODIFICA
+HauntedAudioDirector.cs, HauntedProceduralSynth.cs, HauntedMonsterAudio.cs,
+HauntedRoomZone.cs, Key.cs, Door.cs, GameEnding.cs, los scripts de ducking,
+los ambientes, los originales GhostlyTone/GhostlyWail, ni Win/Game Over.
+Tampoco borra ningun AudioClip ni los componentes previos de la escena.
+
+PROBAR SONIDOS SIN ESPERAR:
+- Player > HauntedRecordedAmbienceV037 > menu de tres puntos >
+  PROBAR: trueno / golpe IZQUIERDA / golpe DERECHA (en Play Mode).
+- Un Clock > HauntedClockRecordedV037 > PROBAR.
+- Una Door que tenga HauntedDoorUnlockRecordedV037 > PROBAR.
+- Un Demo_Ghost o Ghost Shower > HauntedGhostRecordedV037 > PROBAR.
+
+PARA COMPARAR LA VOZ DEL FANTASMA
+- En HauntedGhostRecordedV037, apaga temporalmente el componente para
+  escuchar exclusivamente GhostlyTone/GhostlyWail de versiones previas.
+- O deja el componente activo y cambia muteOriginalVoiceWhilePlaying = false
+  para oir ambos sonidos juntos. La comparacion de fabrica silencia la vieja
+  voz SOLO durante el clip nuevo, sin desactivar la logica de proximidad.
+
+SI EL RELOJ NO SUENA
+- Verifica que el reloj del mapa se llame Clock. Selecciona el objeto padre
+  del modelo y agrega HauntedClockRecordedV037 manualmente si no fue detectado.
+- Arrastra Reloj_TicTac.mp3 al campo tickingClip.
+- El radio predeterminado es 12 metros, ajustable en Inspector.
+
+SI UNA PUERTA NO SUENA
+- Revisa que el objeto tenga el script StealthGame.Door y
+  HauntedDoorUnlockRecordedV037. Si la puerta es solo decorativa,
+  no tiene desbloqueo en el juego y este audio NO se dispara.
+
+SI NO APARECE UN GHOST
+- Busca las instancias reales de Ghost en Hierarchy (no el prefab en Project).
+- Agrega HauntedGhostRecordedV037 y arrastra Ghost_Nuevo.mp3 al clip.
+- El Ghost Shower se llama exactamente 'Ghost Shower' en DemoScene original.
+
+PARA REVERTIR
+- Deshabilita los cuatro componentes V037 de la escena y reactiva los
+  componentes HauntedClockTickV036 / HauntedDoorAudioV036 que deshabilito
+  el instalador. No hace falta reinstalar nada de musica.
+
+LICENCIAS
+Estas 5 grabaciones fueron proporcionadas por el usuario. Antes de publicar
+el proyecto, verifica las licencias y atribuciones exigidas por cada autor.

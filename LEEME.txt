@@ -1,0 +1,51 @@
+HAUNTED HOUSE | v0.3.8 | RETIRAR GHOST NUEVO, RECUPERAR MUSICA/AMBIENTE
+===========================================================================
+
+OBJETIVO
+1. Retirar la grabacion Ghost_Nuevo de v0.3.7 de los Ghost y Ghost Shower.
+2. Conservar las voces originales GhostlyTone y GhostlyWail que ya estaban.
+3. Si la musica quedo bajita, ofrecer una restauracion conservadora de niveles.
+
+CONTENIDO
+- UN SOLO SCRIPT NUEVO en Assets/ProceduralHorrorAudio/Editor/.
+- No incluye archivos .meta, audio, otros scripts ni escenas.
+
+INSTALAR
+1. Hacer copia de seguridad de la escena/proyecto.
+2. Detener Play.
+3. Extraer ZIP en raiz del proyecto, donde esta Assets.
+4. Abre DemoScene y espera a que termine la compilacion.
+5. Menu Tools > Haunted House > v0.3.8 - Quitar Ghost nuevo y revisar musica.
+6. Guarda Ctrl+S. Play. Prueba el sonido.
+7. SOLO SI la musica y el ambiente aun se oyen bajos:
+   Tools > Haunted House > v0.3.8 - Recuperar niveles de musica y ambiente.
+   Guarda Ctrl+S nuevamente.
+
+QUE CAMBIA
+- El primer comando ELIMINA de la escena los componentes
+  HauntedGhostRecordedV037, incluidos los de Ghost Shower, sin tocar
+  HauntedMonsterAudio, voces GhostlyTone/GhostlyWail, IA ni ducking.
+- El segundo comando es opcional. Si MusicVolume x OrganVolume < 0.20,
+  sube como minimo MusicVolume a 0.38 y OrganVolume a 0.65.
+  Sube AmbienceVolume a minimo 0.08 y RoomVolume a minimo 0.18.
+  Habilita el componente Director si estaba deshabilitado.
+  Nunca baja parametros que el usuario tenga mas altos ni toca los
+  ajustes de ducking, los otros efectos, musica, clips, prefabs o scripts.
+
+QUE NO CAMBIA
+- HauntedAudioDirector.cs y HauntedProceduralSynth.cs (organo y capas).
+- HauntedMonsterAudio.cs, GhostlyTone/Wail, gargolas.
+- HauntedRecordedAmbienceV037 (truenos y golpes de puerta grabados).
+- HauntedClockRecordedV037, HauntedDoorUnlockRecordedV037.
+- HauntedEndingAudioV035 (Win, Game Over).
+- Habitaciones, Key, footsteps, ducking y prefabs.
+
+DIAGNOSTICO
+- En Play: objeto con HauntedAudioDirector, Show Debug Overlay=true.
+- Cerca de enemigos, Ducking alto reduce intencionalmente volumen de
+  musica/ambiente. Si no recuperan al alejarte, verifica que Ducking
+  vuelva a 0 y que las fuentes hijas '02 - ORIGINAL 48s haunted organ score'
+  y '05 - Room texture A' tengan AudioSource habilitado y no silenciado.
+- Revisa tambien AudioListener, volumen general del juego y Console.
+
+NOTA: No se ha probado ejecutando una escena de Unity en este entorno.
